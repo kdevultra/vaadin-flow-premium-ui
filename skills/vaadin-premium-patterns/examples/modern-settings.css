@@ -1,0 +1,119 @@
+/* Modern Settings Styles */
+
+.settings-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--lumo-space-xl) var(--lumo-space-m);
+    box-sizing: border-box;
+}
+
+.settings-title {
+    margin-top: 0;
+    margin-bottom: var(--lumo-space-l);
+    color: var(--lumo-header-text-color);
+    font-size: 32px;
+}
+
+.settings-tabs {
+    margin-bottom: var(--lumo-space-l);
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+}
+
+.settings-content {
+    animation: fade-in 0.3s ease-out;
+}
+
+.settings-section {
+    background-color: var(--lumo-base-color);
+    border-radius: var(--lumo-border-radius-l);
+    padding: var(--lumo-space-xl);
+    box-shadow: var(--lumo-box-shadow-s);
+    margin-bottom: var(--lumo-space-l);
+    border: 1px solid var(--lumo-contrast-5pct);
+}
+
+.settings-section-title {
+    margin-top: 0;
+    margin-bottom: var(--lumo-space-l);
+    color: var(--lumo-header-text-color);
+    font-size: var(--lumo-font-size-xl);
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+    padding-bottom: var(--lumo-space-s);
+}
+
+.avatar-upload {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px dashed var(--lumo-contrast-30pct);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--lumo-secondary-text-color);
+    background-color: var(--lumo-contrast-5pct);
+    margin-bottom: var(--lumo-space-m);
+}
+
+.avatar-upload:hover {
+    border-color: var(--lumo-primary-color);
+    color: var(--lumo-primary-color);
+    background-color: var(--lumo-primary-color-10pct);
+}
+
+.avatar-upload iron-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: var(--lumo-space-xs);
+}
+
+.avatar-upload span {
+    font-size: var(--lumo-font-size-xs);
+    font-weight: 500;
+}
+
+.settings-row {
+    padding: var(--lumo-space-m) 0;
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+}
+
+.settings-row:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--lumo-space-l);
+}
+
+.settings-row__label {
+    display: block;
+    font-weight: 600;
+    color: var(--lumo-body-text-color);
+    margin-bottom: 4px;
+}
+
+.settings-row__description {
+    margin: 0;
+    color: var(--lumo-secondary-text-color);
+    font-size: var(--lumo-font-size-s);
+}
+
+.settings-save-btn {
+    margin-top: var(--lumo-space-m);
+}
+
+/* Dark Mode */
+[theme~="dark"] .settings-section {
+    background-color: var(--lumo-contrast-5pct);
+    box-shadow: none;
+    border-color: var(--lumo-contrast-10pct);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .settings-page {
+        padding: var(--lumo-space-m);
+    }
+    .settings-section {
+        padding: var(--lumo-space-m);
+    }
+}

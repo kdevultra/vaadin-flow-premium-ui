@@ -1,0 +1,233 @@
+/* examples/animations.css */
+
+/* ==========================================================================
+   1. KEYFRAMES
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-7px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes slideReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blinkTextCursor {
+  from { border-right-color: rgba(255,255,255,.75); }
+  to { border-right-color: transparent; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ==========================================================================
+   2. UTILITY CLASSES
+   ========================================================================== */
+
+/* Base Timing Variables */
+:root {
+  --anim-duration-fast: 150ms;
+  --anim-duration-normal: 300ms;
+  --anim-duration-slow: 500ms;
+  --anim-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-fade-in { animation: fadeIn var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-fade-out { animation: fadeOut var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-slide-up { animation: slideInUp var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-slide-down { animation: slideInDown var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-slide-left { animation: slideInLeft var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-slide-right { animation: slideInRight var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-scale-in { animation: scaleIn var(--anim-duration-normal) var(--anim-easing) forwards; }
+.animate-pulse { animation: pulse 1s infinite; }
+.animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+.animate-bounce { animation: bounce 2s infinite; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* Durations */
+.animate-fast { animation-duration: var(--anim-duration-fast) !important; }
+.animate-normal { animation-duration: var(--anim-duration-normal) !important; }
+.animate-slow { animation-duration: var(--anim-duration-slow) !important; }
+
+/* Stagger Utilities (Used via Java inline styles) */
+.stagger-item {
+  animation: slideInUp 0.4s ease backwards;
+}
+
+/* ==========================================================================
+   3. SKELETON LOADING
+   ========================================================================== */
+
+.skeleton {
+  background: var(--lumo-contrast-10pct);
+  border-radius: var(--lumo-border-radius-m);
+}
+
+.skeleton--shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--lumo-contrast-10pct) 25%,
+    var(--lumo-contrast-20pct) 50%,
+    var(--lumo-contrast-10pct) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton--text {
+  height: 1rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  border-radius: var(--lumo-border-radius-s);
+}
+
+.skeleton--title {
+  height: 2rem;
+  width: 60%;
+  margin-bottom: 1rem;
+  border-radius: var(--lumo-border-radius-s);
+}
+
+.skeleton--avatar {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+}
+
+.skeleton--image {
+  height: 200px;
+  width: 100%;
+}
+
+.skeleton--card {
+  height: 120px;
+  width: 100%;
+  border-radius: var(--lumo-border-radius-l);
+}
+
+/* ==========================================================================
+   4. PAGE TRANSITIONS & SCROLL
+   ========================================================================== */
+
+.page-enter {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.page-enter.page-enter--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. INTERACTIVE ELEMENTS
+   ========================================================================== */
+
+.interactive-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.interactive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lumo-box-shadow-l);
+}
+
+.interactive-card:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: var(--lumo-box-shadow-s);
+}
+
+.btn-pressable {
+  transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-pressable:active {
+  transform: scale(0.97);
+}

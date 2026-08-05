@@ -1,0 +1,46 @@
+/* Sidebar AppLayout Theme */
+
+vaadin-app-layout::part(drawer) {
+    background-color: var(--lumo-shade-90pct);
+    color: var(--lumo-tint-90pct);
+    border-right: none;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+vaadin-app-layout::part(navbar) {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.drawer-title {
+    font-size: var(--lumo-font-size-xl);
+    font-weight: 700;
+    margin: var(--lumo-space-l) var(--lumo-space-m);
+    color: var(--lumo-base-color);
+    letter-spacing: 1px;
+}
+
+.drawer-scroller {
+    padding: var(--lumo-space-s);
+    height: 100%;
+}
+
+.navbar-layout {
+    height: var(--lumo-size-xl);
+    padding: 0 var(--lumo-space-m);
+}
+
+/* Optional: Customizing SideNav for dark mode if defaults don't contrast well */
+vaadin-side-nav {
+    --vaadin-side-nav-item-color: var(--lumo-tint-80pct);
+    --vaadin-side-nav-item-hover-color: var(--lumo-tint-100pct);
+    --vaadin-side-nav-item-hover-background-color: var(--lumo-shade-50pct);
+    --vaadin-side-nav-item-active-color: #fff;
+    --vaadin-side-nav-item-active-background-color: var(--lumo-primary-color);
+}

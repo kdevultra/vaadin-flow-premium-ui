@@ -1,0 +1,202 @@
+/* Chat Interface Styles */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Adjust for app layout */
+    background-color: var(--lumo-base-color);
+    box-sizing: border-box;
+}
+
+/* Header */
+.chat-header {
+    padding: var(--lumo-space-m) var(--lumo-space-l);
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+    background-color: var(--lumo-base-color);
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    z-index: 1;
+}
+
+.chat-header__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--lumo-primary-color);
+    color: var(--lumo-primary-contrast-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-right: var(--lumo-space-m);
+}
+
+.chat-header__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header__name {
+    font-weight: 600;
+    font-size: var(--lumo-font-size-m);
+    color: var(--lumo-header-text-color);
+    line-height: 1.2;
+}
+
+.chat-header__status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--lumo-success-color);
+    border-radius: 50%;
+    margin-right: var(--lumo-space-xs);
+}
+
+.chat-header__status-text {
+    font-size: var(--lumo-font-size-xs);
+    color: var(--lumo-secondary-text-color);
+}
+
+/* Messages Area */
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: var(--lumo-space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--lumo-space-m);
+    background-color: var(--lumo-contrast-5pct);
+}
+
+.message-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.message-wrapper--sent {
+    justify-content: flex-end;
+}
+
+.message-wrapper--received {
+    justify-content: flex-start;
+}
+
+.message {
+    max-width: 75%;
+    padding: var(--lumo-space-s) var(--lumo-space-m);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--lumo-box-shadow-xs);
+    animation: fade-in-up 0.3s ease-out;
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message--sent {
+    background-color: var(--lumo-primary-color);
+    color: var(--lumo-primary-contrast-color);
+    border-radius: 16px 16px 4px 16px;
+}
+
+.message--received {
+    background-color: var(--lumo-base-color);
+    color: var(--lumo-body-text-color);
+    border-radius: 16px 16px 16px 4px;
+    border: 1px solid var(--lumo-contrast-10pct);
+}
+
+.message__text {
+    font-size: var(--lumo-font-size-m);
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.message__time {
+    font-size: 10px;
+    align-self: flex-end;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+.message--received .message__time {
+    color: var(--lumo-secondary-text-color);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+    padding: var(--lumo-space-m);
+    min-width: 50px;
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    background-color: var(--lumo-contrast-50pct);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Input Bar */
+.chat-input-bar {
+    padding: var(--lumo-space-m) var(--lumo-space-l);
+    background-color: var(--lumo-base-color);
+    border-top: 1px solid var(--lumo-contrast-10pct);
+    flex-shrink: 0;
+    gap: var(--lumo-space-s);
+}
+
+.chat-input__field {
+    flex-grow: 1;
+}
+
+.chat-input__send-btn {
+    border-radius: 50%;
+    width: var(--lumo-size-m);
+    height: var(--lumo-size-m);
+    padding: 0;
+    min-width: 0;
+    transition: transform 0.2s;
+}
+
+.chat-input__send-btn:active {
+    transform: scale(0.95);
+}
+
+/* Dark Mode */
+[theme~="dark"] .chat-messages {
+    background-color: var(--lumo-base-color);
+}
+
+[theme~="dark"] .chat-header,
+[theme~="dark"] .chat-input-bar {
+    background-color: var(--lumo-contrast-5pct);
+}
+
+[theme~="dark"] .message--received {
+    background-color: var(--lumo-contrast-10pct);
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .message {
+        max-width: 85%;
+    }
+    .chat-header, .chat-input-bar {
+        padding: var(--lumo-space-s) var(--lumo-space-m);
+    }
+}

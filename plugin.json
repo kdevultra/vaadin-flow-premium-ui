@@ -1,0 +1,8 @@
+{
+  "name": "vaadin-flow-premium-ui",
+  "version": "1.0.0",
+  "description": "Antigravity skills for creating stunning, modern Vaadin Flow UIs with React-level visual quality. Covers design systems, layouts, component styling, animations, premium UI patterns, and custom Lit components — all in pure Java + CSS.",
+  "author": "kdevultra",
+  "license": "Apache-2.0",
+  "keywords": ["vaadin", "vaadin-flow", "java", "ui", "frontend", "premium", "design-system", "lumo", "antigravity-plugin"]
+}

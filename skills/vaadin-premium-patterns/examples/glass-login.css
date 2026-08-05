@@ -1,0 +1,123 @@
+/* Glass Login Styles */
+
+.login-background {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: var(--lumo-space-xl);
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.login-logo {
+    width: 64px;
+    height: 64px;
+    background: var(--lumo-primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: var(--lumo-font-size-s);
+    margin-bottom: var(--lumo-space-l);
+    box-shadow: 0 4px 12px rgba(var(--lumo-primary-color-rgb), 0.4);
+}
+
+.login-title {
+    margin: 0 0 var(--lumo-space-xs) 0;
+    font-size: var(--lumo-font-size-xxl);
+    color: var(--lumo-header-text-color);
+    font-weight: 700;
+}
+
+.login-subtitle {
+    margin: 0 0 var(--lumo-space-l) 0;
+    color: var(--lumo-secondary-text-color);
+    font-size: var(--lumo-font-size-s);
+    text-align: center;
+}
+
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lumo-space-m);
+}
+
+.login-options {
+    margin-top: var(--lumo-space-s);
+    margin-bottom: var(--lumo-space-m);
+}
+
+.login-button {
+    margin-top: var(--lumo-space-m);
+    height: var(--lumo-size-l);
+    border-radius: var(--lumo-border-radius-l);
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--lumo-primary-color-rgb), 0.3);
+}
+
+.login-link {
+    color: var(--lumo-primary-color);
+    text-decoration: none;
+    font-size: var(--lumo-font-size-s);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.login-link:hover {
+    color: var(--lumo-primary-text-color);
+    text-decoration: underline;
+}
+
+.login-footer {
+    margin-top: var(--lumo-space-xl);
+    font-size: var(--lumo-font-size-s);
+    color: var(--lumo-secondary-text-color);
+}
+
+/* Dark Mode Overrides */
+[theme~="dark"] .glass-card {
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .glass-card {
+        margin: var(--lumo-space-m);
+        padding: var(--lumo-space-l);
+        border-radius: 16px;
+    }
+}
